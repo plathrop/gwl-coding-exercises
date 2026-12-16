@@ -1,0 +1,30 @@
+default_job = "pytest"
+
+# Keep colors enabled in subprocess output
+[env]
+FORCE_COLOR = "1"
+PY_COLORS = "1"
+
+[jobs.pytest]
+command = ["uv", "run", "pytest", "--color=yes"]
+need_stdout = true
+analyzer = "python_pytest"
+watch = ["src", "tests"] # Adjust if your code lives at the repo root (e.g., ["."])
+
+[jobs.pytest-fast]
+# Stops on first failure and skips slow output
+command = ["uv", "run", "pytest", "--color=yes", "-x", "-q"]
+need_stdout = true
+analyzer = "python_pytest"
+watch = ["src", "tests"]
+
+[jobs.ruff]
+command = ["ruff", "check"]
+need_stdout = true
+analyzer = "python_ruff"
+watch = ["src", "tests"]
+
+[keybindings]
+t = "job:pytest"
+f = "job:pytest-fast"
+r = "job:ruff"
